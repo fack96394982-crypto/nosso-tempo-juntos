@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Nosso Tempo Juntos 💕</title>
+
+    <style>
+        /* ============================================================
+           ESTILO GERAL DO SITE
+        ============================================================ */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px 10px;
+
+            /* Imagem de fundo (troque o arquivo) */
+            background: url('fotos/IMG-20251101-WA0064.jpg') center/cover no-repeat;
+            position: relative;
+        }
+
+        /* Camada branca transparente sobre a imagem */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.3); /* ajuste a transparência */
+            pointer-events: none;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        /* contador */
+        #counter {
+            font-size: 20px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        /* vídeo */
+        video {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 2px solid #ff6699;
+            margin-bottom: 25px;
+        }
+
+        /* botão para liberar música */
+        #start-music-btn {
+            margin-bottom: 20px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background-color: #ff6699;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        /* ÁREA ONDE VOCÊ IRÁ ESCREVER SEU TEXTO LONGO */
+        #texto-extra {
+            margin-top: 20px;
+            padding: 20px;
+            text-align: left;   /* deixa o texto organizado */
+            max-width: 900px;   /* limita para ficar bonito */
+            margin-left: auto;
+            margin-right: auto;
+            background: rgba(255,255,255,0.6); /* leve fundo para destacar */
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TÍTULO PRINCIPAL -->
+    <h1>Nosso tempo juntos 💖</h1>
+
+    <!-- BOTÃO PARA INICIAR MÚSICA (autoplay é bloqueado) -->
+    <button id="start-music-btn">Clique aqui para iniciar a música 🎵</button>
+
+    <!-- CONTADOR DE TEMPO JUNTOS -->
+    <div id="counter">Carregando tempo juntos...</div>
+
+    <!-- MÚSICA DE FUNDO -->
+    <audio id="bg-music" src="musica/Henrique e Juliano - VEM PRA MINHA VIDA - DVD O Céu Explica Tudo.mp3" loop></audio>
+
+    <!-- VÍDEO -->
+    <video id="video" controls>
+        <source src="video/VID-20250923-WA0056.mp4" type="video/mp4">
+    </video>
+
+    <!-- ============================================================
+         AQUI VOCÊ VAI ESCREVER SEUS TEXTOS LONGOS  
+         Pode colocar H1, H2, H3, P, BR, DIV, o que quiser!
+    ============================================================ -->
+
+    <div id="texto-extra">
+
+        <!-- EXEMPLOS (PODE APAGAR E ESCREVER OS SEUS) -->
+
+           <H2>Nosso Amor.</H2>
+    <p>Começou sem pretencao, sem querer,sem imaginar porem foi a melhor coisa inesperada que me aconteceu</p>
+    <h2>Quando nos conhecemos</h2>
+    <p>putz sem esperar sem esperanca no amor nem nada nenhuma perspectiva porem foi sua mensagem,seu sorriso,seu jeito, me apaixonei perdidamente essa paixao passou e dela veio algo mais forte ainda meu Amor por voce</p>
+    <h2>nossos objetivos</h2>
+    <p>eu conseguir um emprego na area da progamacoa para poder finalmente te pedir em casamento viver cada segundo,dia,semana,mes e ano ao seu lado, estou estudando que nem louco para isso dar certo porque te Amo Mil Milhoes</p>
+    <p>e voce se formar para podermos fazer aquilo que amamos a cada dia mais e mais</p>
+        <!-- ESCREVA SEU TEXTO LIVREMENTE AQUI -->
+        
+    </div>
+
+    <script>
+        /* ============================================================
+           DATA QUE COMEÇARAM O NAMORO
+           new Date(ANO, MES-1, DIA, HORA, MINUTO, SEGUNDO)
+        ============================================================ */
+        const startDate = new Date(2025, 4, 12, 0, 0, 0);
+
+        /* Função que atualiza o contador */
+        function updateCounter() {
+            const now = new Date();
+            let diff = now - startDate;
+
+            if (diff < 0) diff = 0;
+
+            const totalSec = Math.floor(diff / 1000);
+            const sec = totalSec % 60;
+
+            const totalMin = Math.floor(totalSec / 60);
+            const min = totalMin % 60;
+
+            const totalHr = Math.floor(totalMin / 60);
+            const hr = totalHr % 24;
+
+            const totalDays = Math.floor(totalHr / 24);
+
+            const months = Math.floor(totalDays / 30);
+            const days = totalDays % 30;
+
+            const HH = String(hr).padStart(2, '0');
+            const MM = String(min).padStart(2, '0');
+            const SS = String(sec).padStart(2, '0');
+
+            document.getElementById("counter").textContent =
+                `Estamos juntos há ${months} meses, ${days} dias ${HH}:${MM}:${SS}`;
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 1000);
+
+        /* Controle da música e do vídeo */
+        const bgMusic = document.getElementById("bg-music");
+        const video = document.getElementById("video");
+        const startBtn = document.getElementById("start-music-btn");
+
+        startBtn.addEventListener("click", function () {
+            bgMusic.play().then(() => {
+                startBtn.style.display = "none";
+            });
+        });
+
+        video.addEventListener("play", function () {
+            if (!bgMusic.paused) bgMusic.pause();
+        });
+    </script>
+
+</body>
+</html>
